@@ -28,7 +28,7 @@ food_nutrition_ai/
 │   ├── best_model.pth               # Saved model
 │   └── target_scaler.pkl            # Saved data preprocessor model (optional)
 ├── src/
-│   ├── dataset.py
+│   ├── dataset.py            
 │   ├── model.py
 │   ├── train.py
 │   ├── evaluate.py
@@ -106,7 +106,7 @@ Load Vision Model (EfficientNet)
     ↓
 Predict food nutritional values
     ↓
-Generate explanations using Genai and rules
+Generate explanations using Genai ("google/flan-t5-small") and rules
     ↓
 Display UI: labels + nutrition + explanation
 ```
@@ -169,9 +169,24 @@ Display UI: labels + nutrition + explanation
 
 **Current Limitations**
 
-- Single food per image
-- No portion size estimation
-- Trained on limited dataset size
+1. Limited Dataset Size and Diversity
+
+    The primary limitation of this project lies in the size and diversity of the training dataset. Although a pretrained EfficientNet-B0 model was used, the fine-tuning dataset remains relatively small and does not fully capture the wide variability of real-world food presentations, such as different cooking styles, lighting conditions, portion sizes, and ingredient combinations.
+2. Nutrition Labels Are Approximations
+
+    The nutritional values used in this project are derived from dataset-level annotations and ingredient-based estimates rather than laboratory-measured ground truth. In real-world scenarios, the same dish may have substantially different nutritional values depending on preparation method, ingredient proportions, and portion size.
+
+    Therefore, the predicted nutritional values should be interpreted as approximate estimates rather than precise measurements.
+
+3. Single-image, Single-dish Assumption
+
+    The current system assumes that each input image contains a single dish and predicts nutrition values accordingly. This assumption limits the model’s applicability to real-world meals, which often include multiple food items in a single image.
+
+    Additionally, the model does not explicitly estimate portion size, which is a key factor in accurate nutritional analysis.
+
+4. Lightweight Generative Model Constraints
+
+    For the generative explanation component, a lightweight open-source language model was selected to optimise inference speed and resource usage. While this enables efficient deployment, it limits the richness and consistency of the generated explanations, which may sometimes be concise or repetitive.
 
 **Future Improvements**
 
