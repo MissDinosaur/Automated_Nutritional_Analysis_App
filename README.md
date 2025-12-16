@@ -154,8 +154,8 @@ Display UI: labels + nutrition + explanation
 
    Move CSV `nutrition_labels.csv` in `data/food_nutrients/`.
 
-6. Train: (Recommend run notebooks\model_training.ipynb under GPU)
-   ```bash    
+6. Train: (Recommend run notebooks/model_training.ipynb under GPU)
+   ```bash
    python -m src.train
    ```
 
